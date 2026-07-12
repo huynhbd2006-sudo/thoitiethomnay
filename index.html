@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Weather Dashboard Ultimate</title>
+
+    <meta
+        name="description"
+        content="Weather Dashboard Ultimate">
+
+    <meta
+        name="theme-color"
+        content="#4facfe">
+
+    <!-- Google Font -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Leaflet -->
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet/dist/leaflet.css">
+
+    <!-- CSS -->
+
+    <link
+        rel="stylesheet"
+        href="style.css">
+
+</head>
+
+<body>
+
+<!-- ========================================= -->
+<!-- BACKGROUND -->
+<!-- ========================================= -->
+
+<div class="background">
+
+    <div class="gradient"></div>
+
+    <div class="stars"></div>
+
+    <div class="cloud cloud1"></div>
+
+    <div class="cloud cloud2"></div>
+
+    <div class="cloud cloud3"></div>
+
+</div>
+
+<!-- ========================================= -->
+<!-- LOADING -->
+<!-- ========================================= -->
+
+<div
+    id="loading"
+    class="loading hidden">
+
+    <div class="loader"></div>
+
+    <p>Đang tải dữ liệu thời tiết...</p>
+
+</div>
+
+<!-- ========================================= -->
+<!-- MAIN CONTAINER -->
+<!-- ========================================= -->
+
+<div class="container">
+
+<!-- ========================================= -->
+<!-- HEADER -->
+<!-- ========================================= -->
+
+<header class="header glass">
+
+    <div class="logo">
+
+        <i class="fa-solid fa-cloud-sun"></i>
+
+        <div>
+
+            <h2>Weather Dashboard</h2>
+
+            <span>Ultimate Edition</span>
+
+        </div>
+
+    </div>
+
+    <nav>
+
+        <a href="#today">
+
+            <i class="fa-solid fa-house"></i>
+
+            Hôm nay
+
+        </a>
+
+        <a href="#forecast">
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+            Dự báo
+
+        </a>
+
+        <a href="#chart">
+
+            <i class="fa-solid fa-chart-line"></i>
+
+            Biểu đồ
+
+        </a>
+
+        <a href="#map">
+
+            <i class="fa-solid fa-map-location-dot"></i>
+
+            Bản đồ
+
+        </a>
+
+    </nav>
+
+    <div class="header-right">
+
+        <button
+            id="gpsBtn"
+            title="Vị trí hiện tại">
+
+            <i class="fa-solid fa-location-crosshairs"></i>
+
+        </button>
+
+        <button
+            id="refreshBtn"
+            title="Làm mới">
+
+            <i class="fa-solid fa-rotate-right"></i>
+
+        </button>
+
+        <button
+            id="themeBtn"
+            title="Dark Mode">
+
+            <i class="fa-solid fa-moon"></i>
+
+        </button>
+
+    </div>
+
+</header>
+
+<!-- ========================================= -->
+<!-- HERO -->
+<!-- ========================================= -->
+
+<section class="hero">
+
+    <div class="hero-left">
+
+        <div class="badge">
+
+            🌤 Weather Dashboard Ultimate 2026
+
+        </div>
+
+        <h1>
+
+            Dự báo thời tiết
+
+            <span>
+
+                Chính xác & Hiện đại
+
+            </span>
+
+        </h1>
+
+        <p>
+
+            Theo dõi thời tiết theo thời gian thực,
+            dự báo 24 giờ, 7 ngày,
+            biểu đồ nhiệt độ,
+            chất lượng không khí
+            và bản đồ tương tác.
+
+        </p>
+
+    </div>
+
+    <div class="hero-right">
+
+        <img
+            id="heroIcon"
+            src="https://openweathermap.org/img/wn/01d@4x.png"
+            alt="Weather">
+
+    </div>
+
+</section><!-- ========================================= -->
+<!-- SEARCH -->
+<!-- ========================================= -->
+
+<section class="search-section glass">
+
+    <div class="search-wrapper">
+
+        <div class="search-input">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="cityInput"
+                placeholder="Nhập tên thành phố...">
+
+        </div>
+
+        <button id="searchBtn">
+
+            <i class="fa-solid fa-search"></i>
+
+            Tìm kiếm
+
+        </button>
+
+    </div>
+
+    <div class="quick-city">
+
+        <span>Gợi ý:</span>
+
+        <button class="quick-btn">Hà Nội</button>
+
+        <button class="quick-btn">TP Hồ Chí Minh</button>
+
+        <button class="quick-btn">Đà Nẵng</button>
+
+        <button class="quick-btn">Huế</button>
+
+        <button class="quick-btn">Nha Trang</button>
+
+        <button class="quick-btn">Tokyo</button>
+
+        <button class="quick-btn">London</button>
+
+    </div>
+
+</section>
+
+<!-- ========================================= -->
+<!-- CURRENT WEATHER -->
+<!-- ========================================= -->
+
+<section
+    id="today"
+    class="current-weather">
+
+    <div class="current-card glass">
+
+        <div class="left">
+
+            <div class="city-row">
+
+                <h2 id="cityName">
+
+                    Chưa có dữ liệu
+
+                </h2>
+
+                <button
+                    id="favoriteBtn"
+                    title="Yêu thích">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                </button>
+
+            </div>
+
+            <p id="dateTime">
+
+                --/--/----
+
+            </p>
+
+            <div class="temperature">
+
+                <img
+                    id="weatherIcon"
+                    src="https://openweathermap.org/img/wn/01d@4x.png"
+                    alt="weather">
+
+                <div>
+
+                    <h1 id="temp">
+
+                        --°
+
+                    </h1>
+
+                    <p id="weatherDesc">
+
+                        Đang chờ...
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="right">
+
+            <div class="mini-card">
+
+                <i class="fa-solid fa-temperature-half"></i>
+
+                <span>Cảm giác</span>
+
+                <h3 id="feelsLike">
+
+                    --°
+
+                </h3>
+
+            </div>
+
+            <div class="mini-card">
+
+                <i class="fa-solid fa-droplet"></i>
+
+                <span>Độ ẩm</span>
+
+                <h3 id="humidity">
+
+                    --%
+
+                </h3>
+
+            </div>
+
+            <div class="mini-card">
+
+                <i class="fa-solid fa-wind"></i>
+
+                <span>Gió</span>
+
+                <h3 id="wind">
+
+                    -- km/h
+
+                </h3>
+
+            </div>
+
+            <div class="mini-card">
+
+                <i class="fa-solid fa-gauge-high"></i>
+
+                <span>Áp suất</span>
+
+                <h3 id="pressure">
+
+                    ---- hPa
+
+                </h3>
+
+            </div>
+
+            <div class="mini-card">
+
+                <i class="fa-solid fa-eye"></i>
+
+                <span>Tầm nhìn</span>
+
+                <h3 id="visibility">
+
+                    -- km
+
+                </h3>
+
+            </div>
+
+            <div class="mini-card">
+
+                <i class="fa-solid fa-cloud"></i>
+
+                <span>Mây</span>
+
+                <h3 id="cloud">
+
+                    -- %
+
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================================= -->
+<!-- SUN -->
+<!-- ========================================= -->
+
+<section class="sun-section">
+
+    <div class="sun-card glass">
+
+        <div class="sun-box">
+
+            <i class="fa-solid fa-sun"></i>
+
+            <h3>Bình minh</h3>
+
+            <h2 id="sunrise">
+
+                --:--
+
+            </h2>
+
+        </div>
+
+        <div class="sun-box">
+
+            <i class="fa-solid fa-moon"></i>
+
+            <h3>Hoàng hôn</h3>
+
+            <h2 id="sunset">
+
+                --:--
+
+            </h2>
+
+        </div>
+
+        <div class="sun-box">
+
+            <i class="fa-solid fa-clock"></i>
+
+            <h3>Giờ địa phương</h3>
+
+            <h2 id="localTime">
+
+                --:--
+
+            </h2>
+
+        </div>
+
+    </div>
+
+</section><!-- ========================================= -->
+<!-- HOURLY FORECAST -->
+<!-- ========================================= -->
+
+<section
+    id="forecast"
+    class="forecast-section">
+
+    <div class="section-title">
+
+        <h2>
+
+            <i class="fa-solid fa-clock"></i>
+
+            Dự báo 24 giờ
+
+        </h2>
+
+        <span>
+
+            Cập nhật theo từng giờ
+
+        </span>
+
+    </div>
+
+    <div
+        id="hourlyForecast"
+        class="hourly-container">
+
+        <!-- JS Render -->
+
+    </div>
+
+</section>
+
+<!-- ========================================= -->
+<!-- 7 DAY FORECAST -->
+<!-- ========================================= -->
+
+<section class="forecast-section">
+
+    <div class="section-title">
+
+        <h2>
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+            Dự báo 7 ngày
+
+        </h2>
+
+        <span>
+
+            Xu hướng thời tiết tuần này
+
+        </span>
+
+    </div>
+
+    <div
+        id="dailyForecast"
+        class="daily-grid">
+
+        <!-- JS -->
+
+    </div>
+
+</section>
+
+<!-- ========================================= -->
+<!-- WEATHER HIGHLIGHTS -->
+<!-- ========================================= -->
+
+<section class="highlight-section">
+
+    <div class="section-title">
+
+        <h2>
+
+            <i class="fa-solid fa-star"></i>
+
+            Chỉ số thời tiết
+
+        </h2>
+
+    </div>
+
+    <div class="highlight-grid">
+
+        <div class="highlight-card glass">
+
+            <i class="fa-solid fa-temperature-high"></i>
+
+            <h3>Nhiệt độ cao nhất</h3>
+
+            <h1 id="maxTemp">
+
+                --
+
+            </h1>
+
+        </div>
+
+        <div class="highlight-card glass">
+
+            <i class="fa-solid fa-temperature-low"></i>
+
+            <h3>Nhiệt độ thấp nhất</h3>
+
+            <h1 id="minTemp">
+
+                --
+
+            </h1>
+
+        </div>
+
+        <div class="highlight-card glass">
+
+            <i class="fa-solid fa-cloud-rain"></i>
+
+            <h3>Khả năng mưa</h3>
+
+            <h1 id="rainChance">
+
+                --
+
+            </h1>
+
+        </div>
+
+        <div class="highlight-card glass">
+
+            <i class="fa-solid fa-water"></i>
+
+            <h3>Điểm sương</h3>
+
+            <h1 id="dewPoint">
+
+                --
+
+            </h1>
+
+        </div>
+
+        <div class="highlight-card glass">
+
+            <i class="fa-solid fa-sun"></i>
+
+            <h3>UV Index</h3>
+
+            <h1 id="uvIndex">
+
+                --
+
+            </h1>
+
+        </div>
+
+        <div class="highlight-card glass">
+
+            <i class="fa-solid fa-smog"></i>
+
+            <h3>Chất lượng không khí</h3>
+
+            <h1 id="aqiValue">
+
+                --
+
+            </h1>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================================= -->
+<!-- TEMPERATURE CHART -->
+<!-- ========================================= -->
+
+<section
+    id="chart"
+    class="chart-section">
+
+    <div class="section-title">
+
+        <h2>
+
+            <i class="fa-solid fa-chart-line"></i>
+
+            Biểu đồ nhiệt độ
+
+        </h2>
+
+        <span>
+
+            Nhiệt độ theo thời gian
+
+        </span>
+
+    </div>
+
+    <div class="chart-card glass">
+
+        <canvas id="tempChart"></canvas>
+
+    </div>
+
+</section><!-- ========================================= -->
+<!-- AIR QUALITY -->
+<!-- ========================================= -->
+
+<section class="aqi-section">
+
+    <div class="section-title">
+
+        <h2>
+
+            <i class="fa-solid fa-wind"></i>
+
+            Chất lượng không khí
+
+        </h2>
+
+        <span>
+
+            Air Quality Index (AQI)
+
+        </span>
+
+    </div>
+
+    <div class="aqi-grid">
+
+        <div class="aqi-card glass">
+
+            <div class="aqi-circle">
+
+                <h1 id="aqiNumber">--</h1>
+
+                <span>AQI</span>
+
+            </div>
+
+            <h3 id="aqiStatus">
+
+                Đang cập nhật...
+
+            </h3>
+
+        </div>
+
+        <div class="aqi-detail glass">
+
+            <div class="aqi-item">
+
+                <span>PM2.5</span>
+
+                <strong id="pm25">--</strong>
+
+            </div>
+
+            <div class="aqi-item">
+
+                <span>PM10</span>
+
+                <strong id="pm10">--</strong>
+
+            </div>
+
+            <div class="aqi-item">
+
+                <span>CO</span>
+
+                <strong id="co">--</strong>
+
+            </div>
+
+            <div class="aqi-item">
+
+                <span>NO₂</span>
+
+                <strong id="no2">--</strong>
+
+            </div>
+
+            <div class="aqi-item">
+
+                <span>O₃</span>
+
+                <strong id="o3">--</strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================================= -->
+<!-- MAP -->
+<!-- ========================================= -->
+
+<section
+    id="map"
+    class="map-section">
+
+    <div class="section-title">
+
+        <h2>
+
+            <i class="fa-solid fa-map-location-dot"></i>
+
+            Bản đồ vị trí
+
+        </h2>
+
+    </div>
+
+    <div class="map-card glass">
+
+        <div id="weatherMap"></div>
+
+    </div>
+
+</section>
+
+<!-- ========================================= -->
+<!-- FAVORITE -->
+<!-- ========================================= -->
+
+<section class="favorite-section">
+
+    <div class="favorite-card glass">
+
+        <h2>
+
+            ❤️ Thành phố yêu thích
+
+        </h2>
+
+        <div id="favoriteList">
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================================= -->
+<!-- SEARCH HISTORY -->
+<!-- ========================================= -->
+
+<section class="history-section">
+
+    <div class="history-card glass">
+
+        <h2>
+
+            🕒 Lịch sử tìm kiếm
+
+        </h2>
+
+        <div id="historyList">
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================================= -->
+<!-- WEATHER FACT -->
+<!-- ========================================= -->
+
+<section class="fact-section">
+
+    <div class="fact-card glass">
+
+        <i class="fa-solid fa-lightbulb"></i>
+
+        <p id="weatherFact">
+
+            Hãy nhập thành phố để nhận mẹo thời tiết.
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ========================================= -->
+<!-- FOOTER -->
+<!-- ========================================= -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <h2>
+
+            🌤 Weather Dashboard Ultimate
+
+        </h2>
+
+        <p>
+
+            Thiết kế & Phát triển với ❤️
+
+        </p>
+
+        <div class="footer-icons">
+
+            <i class="fa-brands fa-html5"></i>
+
+            <i class="fa-brands fa-css3-alt"></i>
+
+            <i class="fa-brands fa-js"></i>
+
+            <i class="fa-solid fa-cloud-sun"></i>
+
+        </div>
+
+    </div>
+
+</footer>
+
+</div>
+
+<!-- ========================================= -->
+<!-- TOAST -->
+<!-- ========================================= -->
+
+<div
+    id="toast"
+    class="toast">
+
+    <i class="fa-solid fa-circle-check"></i>
+
+    <span id="toastMessage">
+
+        Thành công
+
+    </span>
+
+</div>
+
+<!-- ========================================= -->
+<!-- LIBRARIES -->
+<!-- ========================================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<!-- CONFIG -->
+
+<script src="config.js"></script>
+
+<!-- MAIN -->
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
